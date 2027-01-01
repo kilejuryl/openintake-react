@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f7fb; color: #14243b; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+main { width: min(100% - 32px, 620px); margin: 64px auto; padding: 40px; background: white; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 20px 60px #20365312; }
+.eyebrow { color: #1677d2; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+h1 { margin: 12px 0; font-size: clamp(30px, 6vw, 44px); letter-spacing: -.04em; }
+.intro { color: #64748b; line-height: 1.6; margin-bottom: 30px; }
+.openintake-field { display: grid; gap: 8px; margin: 18px 0; }
+label { font-size: 14px; font-weight: 650; }
+input { width: 100%; padding: 13px 14px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
+input:focus { outline: 3px solid #dbeafe; border-color: #2584df; }
+.openintake-field p { margin: 0; color: #b42318; font-size: 13px; }
+button { border: 0; border-radius: 9px; background: #176fc1; color: white; padding: 13px 18px; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button.reset { margin-left: 8px; background: #eaf1f8; color: #28445f; }
+.privacy { color: #718096; font-size: 12px; margin-top: 18px; }
+@media (max-width: 520px) { main { margin: 20px auto; padding: 24px; } }
