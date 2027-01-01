@@ -11,8 +11,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Install example dependencies
+        working-directory: examples/basic-form
+        run: npm install
+      - name: Build example
+        working-directory: examples/basic-form
+        run: npm run build
