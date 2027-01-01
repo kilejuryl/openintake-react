@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import type { FormValues, OpenIntakeForm, UseOpenIntakeFormOptions, FieldErrors } from "./types";
 export function useOpenIntakeForm<T extends FormValues>(options: UseOpenIntakeFormOptions<T>): OpenIntakeForm<T> {
-  const { initialValues, schema = {}, onSubmit } = options;
+  const { initialValues, onSubmit } = options;
+  const schema = options.schema ?? {};
   const [values, setValues] = useState<T>(initialValues);
   const [errors, setErrors] = useState<FieldErrors<T>>({});
   const [touched, setTouched] = useState<Partial<Record<keyof T, boolean>>>({});
