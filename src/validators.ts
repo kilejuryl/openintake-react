@@ -8,4 +8,9 @@ export const minLength = (length: number, message = `Use at least ${length} char
 export const maxLength = (length: number, message = `Use no more than ${length} characters.`): Validator<unknown> =>
   (value) => value == null || String(value).length <= length ? undefined : message;
 export const matches = (pattern: RegExp, message = "The value has an invalid format."): Validator<unknown> =>
-  (value) => value == null || value === "" || pattern.test(String(value)) ? undefined : message;
+  (value) => {
+    if (value == null || value === "") return undefined;
+    // Reset stateful expressions so /g and /y validators behave consistently across calls.
+    pattern.lastIndex = 0;
+    return pattern.test(String(value)) ? undefined : message;
+  };
