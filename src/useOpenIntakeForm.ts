@@ -30,7 +30,10 @@ export function useOpenIntakeForm<T extends FormValues>(options: UseOpenIntakeFo
   }, [options.validateOnBlur, schema, values]);
   const handleSubmit = useCallback(async (event?: { preventDefault?: () => void }) => {
     event?.preventDefault?.();
-    if (!validate()) return;
+    if (!validate()) {
+      setTouched(Object.fromEntries(Object.keys(values).map(key => [key, true])) as Partial<Record<keyof T, boolean>>);
+      return;
+    }
     setIsSubmitting(true);
     try { await onSubmit(values); } finally { setIsSubmitting(false); }
   }, [onSubmit, validate, values]);
